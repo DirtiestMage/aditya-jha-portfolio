@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site copy (profile, skills, projects, pricing, contact) lives in `src/data/site.ts`; section components in `src/components/site/` only render it. Why: the owner is learning frontend and edits content in one place.
+- No backend, auth, database or paid APIs; contact is mailto and external links only. Why: explicit owner requirement.
