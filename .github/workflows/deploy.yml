@@ -28,21 +28,19 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build static site
-        run: bun run build
-        env:
-          NITRO_PRESET: github-pages
+      - name: Build static portfolio
+        run: bunx vite build --config vite.pages.config.ts
 
       - name: Verify generated site
         run: |
-          test -f .output/public/index.html
+          test -f dist/index.html
           echo "Static site generated successfully."
-          find .output/public -maxdepth 2 -type f | head -40
+          find dist -maxdepth 2 -type f | head -40
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./.output/public
+          path: ./dist
 
   deploy:
     environment:
